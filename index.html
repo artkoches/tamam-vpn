@@ -572,6 +572,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       return data;
     } catch (e) {
       if (e && e.name === "AbortError") throw new Error("Превышено время ожидания. Попробуйте ещё раз.");
+      if (e instanceof TypeError || /failed to fetch|networkerror|load failed|fetch/i.test(String((e && e.message) || ""))) {
+        throw new Error("Нет соединения с сервером. Проверьте интернет и попробуйте ещё раз.");
+      }
       throw e;
     } finally {
       clearTimeout(timer);
@@ -829,7 +832,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           return;
         }
       }
-      showConnect(meError && !startSub ? "" : "");
+      showConnect(meError || "");
     }
   }
 
