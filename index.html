@@ -322,6 +322,143 @@ a { color: inherit; text-decoration: none; }
 @media (min-width: 560px) {
   #app { padding-top: 28px; }
 }
+
+/* --- v2: trial, plans, docs, rotate --- */
+.back-link {
+  display: inline-flex; align-items: center; gap: 4px;
+  margin: 0 0 12px -4px; padding: 6px 8px; border-radius: 10px;
+  font-size: 13px; font-weight: 600; color: var(--muted);
+}
+.back-link svg { width: 17px; height: 17px; }
+.back-link:active { background: rgba(255, 255, 255, 0.06); }
+.doc-links { display: inline-flex; flex-wrap: wrap; gap: 5px; justify-content: center; align-items: center; }
+.doc-links button {
+  color: #aeb7d8; font-size: 11.5px; text-decoration: underline;
+  text-underline-offset: 2px; padding: 2px 1px;
+}
+.doc-links button:active { color: #fff; }
+.inline-link {
+  color: #b7aaff; text-decoration: underline; text-underline-offset: 2px;
+  font-weight: 600; font-size: inherit; padding: 0;
+}
+
+/* Welcome screen */
+.welcome-head {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+  padding: 10px 4px 16px;
+}
+.welcome-head .brand-row { margin-bottom: 0; }
+.welcome-title { font-size: 28px; line-height: 1.14; font-weight: 820; letter-spacing: -0.02em; margin: 12px 0 0; }
+.welcome-title span { color: var(--accent2); }
+.welcome-sub { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.trial-card {
+  margin-top: 0;
+  background:
+    radial-gradient(100% 130% at 100% 0%, rgba(45, 226, 230, 0.2), transparent 55%),
+    radial-gradient(100% 140% at 0% 100%, rgba(123, 97, 255, 0.3), transparent 62%),
+    var(--card);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+.trial-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+  letter-spacing: 0.03em; text-transform: uppercase; color: #d9d3ff;
+  background: rgba(123, 97, 255, 0.22); border: 1px solid rgba(123, 97, 255, 0.4);
+}
+.trial-card h2 { margin-top: 12px; font-size: 25px; line-height: 1.15; }
+.trial-card p { margin-top: 8px; }
+.trial-perks {
+  display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 2px; padding: 0; list-style: none;
+}
+.trial-perks li {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 10px; border-radius: 11px; font-size: 12px; font-weight: 600;
+  color: #dfe4ff; background: rgba(8, 11, 25, 0.5); border: 1px solid var(--stroke);
+}
+.trial-card .actions { margin-top: 14px; }
+.section-title {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+  margin: 22px 4px 10px;
+}
+.section-title h2 { margin: 0; font-size: 17px; font-weight: 780; }
+.section-title span { font-size: 12px; color: var(--muted); }
+.link-btn {
+  display: block; width: 100%; margin: 14px auto 0; padding: 12px;
+  text-align: center; font-size: 13.5px; font-weight: 650; color: #c5cced;
+}
+.link-btn:active { opacity: 0.7; }
+.welcome-error { margin-top: 0; border-color: rgba(251, 113, 133, 0.3); }
+.welcome-error h2 { color: #fecdd3; }
+
+/* Plan cards */
+.plan-card {
+  position: relative; margin-top: 10px; padding: 15px 15px 14px;
+  border-radius: 19px; background: rgba(8, 11, 25, 0.6);
+  border: 1px solid var(--stroke);
+}
+.plan-card.featured {
+  border-color: rgba(123, 97, 255, 0.55);
+  background:
+    radial-gradient(90% 130% at 100% 0%, rgba(45, 226, 230, 0.12), transparent 55%),
+    rgba(20, 25, 52, 0.82);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+}
+.plan-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.plan-title { font-size: 16px; font-weight: 780; }
+.plan-desc { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+.plan-badge {
+  flex: 0 0 auto; padding: 5px 8px; border-radius: 8px;
+  font-size: 10.5px; font-weight: 750; white-space: nowrap;
+  color: #062b26; background: linear-gradient(135deg, #7ef7e5, #2de2e6);
+}
+.plan-buy {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--stroke);
+}
+.plan-price { display: flex; align-items: baseline; gap: 5px; }
+.plan-price b { font-size: 23px; font-weight: 820; letter-spacing: -0.01em; }
+.plan-price span { font-size: 12px; color: var(--muted); }
+.btn.plan-btn {
+  min-height: 42px; padding: 0 15px; border-radius: 13px; font-size: 13.5px; white-space: nowrap;
+}
+.btn.plan-btn .star { font-size: 14px; }
+.btn .star-inline { margin-left: 2px; }
+
+/* Dashboard: secondary action row */
+.action-row-3 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.btn.compact { min-height: 46px; font-size: 13.5px; border-radius: 14px; padding: 0 12px; }
+.btn.compact svg { width: 17px; height: 17px; }
+.btn.danger-ghost { color: #fecdd3; border-color: rgba(251, 113, 133, 0.28); background: rgba(251, 113, 133, 0.06); }
+.tag {
+  display: inline-flex; align-items: center; margin-left: 6px; padding: 2px 6px;
+  border-radius: 6px; font-size: 10px; font-weight: 700; vertical-align: middle;
+  color: #bfe9ff; background: rgba(45, 226, 230, 0.12); border: 1px solid rgba(45, 226, 230, 0.25);
+}
+
+/* Sheets extra */
+.sheet-sub { margin: 0 0 6px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.sheet-sub b { color: #ffe08a; }
+.sheet-note { margin-top: 14px; font-size: 11.5px; line-height: 1.5; color: var(--muted2); text-align: center; }
+.sheet-tall { max-height: 90vh; display: flex; flex-direction: column; }
+.docs-tabs {
+  display: flex; gap: 6px; padding: 4px; margin: 2px 0 12px;
+  border-radius: 14px; background: rgba(8, 11, 25, 0.55); border: 1px solid var(--stroke);
+}
+.doc-tab {
+  flex: 1; padding: 9px 8px; border-radius: 11px; font-size: 11.5px; font-weight: 650;
+  color: var(--muted); line-height: 1.25; text-align: center;
+}
+.doc-tab.active { color: #fff; background: rgba(123, 97, 255, 0.3); box-shadow: inset 0 0 0 1px rgba(123, 97, 255, 0.35); }
+.doc-content {
+  overflow-y: auto; padding: 4px 2px 10px; font-size: 13.5px; line-height: 1.62; color: #c8cee8;
+  -webkit-overflow-scrolling: touch;
+}
+.doc-content h4 { margin: 16px 0 6px; font-size: 13.5px; font-weight: 750; color: var(--text); }
+.doc-content h4:first-child { margin-top: 0; }
+.doc-content p { margin: 0 0 8px; }
+.doc-content ul { margin: 4px 0 10px; padding-left: 18px; }
+.doc-content li { margin: 4px 0; }
+.doc-meta { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--stroke); font-size: 11.5px; color: var(--muted2); }
 </style>
 </head>
 <body>
@@ -337,9 +474,16 @@ a { color: inherit; text-decoration: none; }
       <div class="spinner" aria-label="Загрузка"></div>
     </section>
 
-    <!-- Connect screen -->
+    <!-- Welcome / trial & plans (Telegram users without a client yet) -->
+    <section id="welcome-screen" class="screen" aria-label="Добро пожаловать"></section>
+
+    <!-- Connect screen (manual subscription link) -->
     <section id="connect-screen" class="screen" aria-label="Вход">
-      <div class="card" style="margin-top: 6vh;">
+      <div class="card" style="margin-top: 4vh;">
+        <button id="connect-back" class="back-link hidden" type="button" data-action="back-welcome">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          Назад
+        </button>
         <div class="brand-row">
           <div class="logo-mark" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5 4.5 5.6v5.9c0 4.4 3 8.2 7.5 10 4.5-1.8 7.5-5.6 7.5-10V5.6L12 2.5Z" fill="rgba(255,255,255,.16)" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="m12.7 7.3-3.2 5.2h2.4l-.6 4.2 3.3-5.3h-2.4l.5-4.1Z" fill="#fff"/></svg>
@@ -363,6 +507,11 @@ a { color: inherit; text-decoration: none; }
         </form>
         <div class="footer-note">
           <span>Нет ссылки? Напишите в бот <a href="https://t.me/tamamvpn_bot" target="_blank" rel="noopener">@tamamvpn_bot</a></span>
+          <span class="doc-links">
+            <button type="button" data-action="docs" data-doc="privacy">Политика конфиденциальности</button>
+            <span>·</span>
+            <button type="button" data-action="docs" data-doc="terms">Пользовательское соглашение</button>
+          </span>
         </div>
       </div>
     </section>
@@ -395,6 +544,11 @@ a { color: inherit; text-decoration: none; }
 
       <div class="footer-note">
         <span class="meta-row" id="updated-at">—</span>
+        <span class="doc-links">
+          <button type="button" data-action="docs" data-doc="privacy">Политика конфиденциальности</button>
+          <span>·</span>
+          <button type="button" data-action="docs" data-doc="terms">Пользовательское соглашение</button>
+        </span>
         <span>Поддержка: <a href="https://t.me/tamamvpn_bot" target="_blank" rel="noopener">@tamamvpn_bot</a></span>
       </div>
     </section>
@@ -465,6 +619,52 @@ a { color: inherit; text-decoration: none; }
     </div>
   </div>
 
+  <!-- Plans / purchase sheet -->
+  <div id="sheet-plans" class="sheet-backdrop" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="plans-title">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3 id="plans-title">Тарифы и продление</h3>
+        <button class="sheet-close" type="button" data-close aria-label="Закрыть">×</button>
+      </div>
+      <p class="sheet-sub">Оплата проходит через <b>Telegram Stars</b> ⭐. Подписка активируется автоматически после оплаты. Срок продлевается от текущей даты окончания.</p>
+      <div id="plans-list"></div>
+      <div class="sheet-note">Оплачивая тариф, вы соглашаетесь с <button type="button" class="inline-link" data-action="docs" data-doc="terms">Пользовательским соглашением</button> и <button type="button" class="inline-link" data-action="docs" data-doc="privacy">Политикой конфиденциальности</button>.</div>
+    </div>
+  </div>
+
+  <!-- Documents sheet -->
+  <div id="sheet-docs" class="sheet-backdrop" aria-hidden="true">
+    <div class="sheet sheet-tall" role="dialog" aria-modal="true" aria-labelledby="docs-title">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3 id="docs-title">Документы</h3>
+        <button class="sheet-close" type="button" data-close aria-label="Закрыть">×</button>
+      </div>
+      <div class="docs-tabs" role="tablist">
+        <button type="button" class="doc-tab active" data-action="doc-tab" data-doc="privacy">Политика конфиденциальности</button>
+        <button type="button" class="doc-tab" data-action="doc-tab" data-doc="terms">Пользовательское соглашение</button>
+      </div>
+      <div id="docs-content" class="doc-content"></div>
+    </div>
+  </div>
+
+  <!-- Confirm sheet -->
+  <div id="sheet-confirm" class="sheet-backdrop" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3 id="confirm-title">Заменить ключ?</h3>
+        <button class="sheet-close" type="button" data-close aria-label="Закрыть">×</button>
+      </div>
+      <p id="confirm-text" class="sheet-sub"></p>
+      <div class="btn-row" style="margin-top: 14px;">
+        <button class="btn ghost" type="button" data-action="confirm-no">Отмена</button>
+        <button class="btn primary" id="confirm-yes" type="button" data-action="confirm-yes">Заменить</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>/**
@@ -491,18 +691,25 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   const $ = (sel) => document.querySelector(sel);
   // Frontend is hosted on GitHub Pages (fast in RF), API goes through Netlify proxy to the Worker.
   const API_BASE = "https://tamam-vpn.netlify.app";
+
   const state = {
     clients: [],
     activeIndex: 0,
-    mode: null,
+    mode: null, // linked | manual | welcome
     subId: null,
     tgUser: null,
+    plans: [],
+    trial: null,
+    activeDoc: "privacy",
     loadedAt: 0,
     timer: null,
+    buying: false,
+    rotating: false,
   };
 
   const els = {
     splash: $("#splash"),
+    welcome: $("#welcome-screen"),
     connect: $("#connect-screen"),
     dashboard: $("#dashboard"),
     clientsWrap: $("#clients-wrap"),
@@ -515,13 +722,70 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     connectBtn: $("#connect-btn"),
     subInput: $("#sub-input"),
     connectError: $("#connect-error"),
+    connectBack: $("#connect-back"),
     sheetQr: $("#sheet-qr"),
     sheetApps: $("#sheet-apps"),
+    sheetPlans: $("#sheet-plans"),
+    plansList: $("#plans-list"),
+    sheetDocs: $("#sheet-docs"),
+    docsContent: $("#docs-content"),
+    sheetConfirm: $("#sheet-confirm"),
+    confirmTitle: $("#confirm-title"),
+    confirmText: $("#confirm-text"),
+    confirmYes: $("#confirm-yes"),
     qrWrap: $("#qr-wrap"),
     qrCaption: $("#qr-caption"),
     happLink: $("#happ-link"),
     appsLinkText: $("#apps-link-text"),
     toast: $("#toast"),
+  };
+
+  const LOGO_SVG =
+    '<svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5 4.5 5.6v5.9c0 4.4 3 8.2 7.5 10 4.5-1.8 7.5-5.6 7.5-10V5.6L12 2.5Z" fill="rgba(255,255,255,.16)" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="m12.7 7.3-3.2 5.2h2.4l-.6 4.2 3.3-5.3h-2.4l.5-4.1Z" fill="#fff"/></svg>';
+
+  const DOCS = {
+    privacy: `
+      <h4>1. Общие положения</h4>
+      <p>Настоящая Политика конфиденциальности описывает, какие данные обрабатывает сервис <b>TAMAM VPN</b> (далее — Сервис) при использовании Telegram-бота @tamamvpn_bot и мини-приложения TAMAM VPN, и как обеспечивается их защита.</p>
+      <p>Используя Сервис, вы подтверждаете, что ознакомились с настоящей Политикой и согласны с обработкой данных в указанных ниже целях.</p>
+      <h4>2. Какие данные обрабатываются</h4>
+      <ul>
+        <li>Данные Telegram-аккаунта: числовой ID, имя, фамилия, username (передаются Telegram при открытии мини-приложения).</li>
+        <li>Данные подписки: идентификатор клиента, ключи подключения, объём переданного трафика, срок действия, время последней активности.</li>
+        <li>Платёжные данные: идентификаторы платежей Telegram Stars, сумма, выбранный тариф, дата оплаты. Данные банковских карт Сервису не передаются и не хранятся.</li>
+        <li>Технические данные: IP-адрес подключения, сведения о запросах к API и журналы ошибок, необходимые для обеспечения работы и безопасности Сервиса.</li>
+        <li>Локальные данные в браузере/приложении: сохранённая ссылка подписки (localStorage) — остаётся на вашем устройстве.</li>
+      </ul>
+      <h4>3. Цели обработки</h4>
+      <p>Данные используются для предоставления доступа к VPN, учёта трафика и срока подписки, проведения оплат и продлений, оказания поддержки, предотвращения злоупотреблений и выполнения требований законодательства.</p>
+      <h4>4. Передача третьим лицам</h4>
+      <p>Для работы Сервиса данные могут обрабатываться инфраструктурными провайдерами: Telegram (авторизация и платежи), Cloudflare, GitHub, Netlify (хостинг мини-приложения и API), а также хостинг-провайдером VPN-сервера. Данные не продаются и не передаются третьим лицам для рекламы. Передача за пределы страны проживания пользователя возможна в объёме, необходимом для работы VPN-сервиса.</p>
+      <h4>5. Хранение и защита</h4>
+      <p>Данные хранятся не дольше, чем это необходимо для целей обработки, либо до удаления аккаунта/подписки по запросу. Применяются разумные технические меры защиты: шифрование соединений (HTTPS), ограничение доступа к панели управления, хранение секретов в защищённом виде.</p>
+      <h4>6. Права пользователя</h4>
+      <p>Вы вправе запросить сведения о своих данных, их исправление или удаление, а также отозвать согласие на обработку, обратившись в поддержку @tamamvpn_bot. Удаление данных может привести к прекращению доступа к Сервису.</p>
+      <h4>7. Изменения</h4>
+      <p>Администрация может обновлять Политику; актуальная редакция всегда доступна в мини-приложении. Продолжение использования Сервиса означает согласие с изменениями.</p>
+      <div class="doc-meta">Редакция от 16 декабря 2026 г. Контакт: @tamamvpn_bot</div>
+    `,
+    terms: `
+      <h4>1. Предмет соглашения</h4>
+      <p>Настоящее Пользовательское соглашение регулирует использование сервиса <b>TAMAM VPN</b> (далее — Сервис) через Telegram-бота @tamamvpn_bot и мини-приложение. Сервис предоставляет техническую возможность установить VPN-соединение; Администрация не является оператором связи и не несёт ответственности за содержание передаваемой информации и доступность сторонних сайтов.</p>
+      <h4>2. Бесплатный пробный период</h4>
+      <p>Новым пользователям однократно доступен бесплатный пробный период: <b>3 дня</b> и <b>20 ГБ трафика</b> на один Telegram-аккаунт. Пробный период не продлевается автоматически и не требует оплаты.</p>
+      <h4>3. Тарифы и оплата</h4>
+      <p>Платные тарифы предоставляют безлимитный доступ к VPN: 1 месяц — 150 ⭐, 3 месяца — 400 ⭐, 6 месяцев — 700 ⭐. Актуальные цены и сроки отображаются в мини-приложении перед оплатой. Оплата производится через Telegram Stars; подписка активируется автоматически после подтверждения платежа. При продлении активной подписки срок добавляется к текущей дате окончания.</p>
+      <p>Цифровая услуга считается оказанной в момент активации подписки. Возврат средств после активации не производится, за исключением случаев, предусмотренных применимым законодательством и правилами Telegram.</p>
+      <h4>4. Замена ключа</h4>
+      <p>Пользователь может бесплатно заменить ключ (UUID и ссылку подписки) в мини-приложении. После замены старый ключ и старая ссылка перестают работать; срок и оплаченный трафик сохраняются.</p>
+      <h4>5. Права и обязанности пользователя</h4>
+      <p>Пользователь обязуется использовать Сервис только в личных законных целях, соблюдать законодательство своей юрисдикции и не использовать VPN для спама, мошенничества, распространения вредоносного ПО, запрещённого контента, атак на сети и иных противоправных действий. Запрещается публиковать ключи в открытом доступе и передавать их третьим лицам.</p>
+      <h4>6. Ограничение ответственности</h4>
+      <p>Сервис предоставляется «как есть». Администрация не гарантирует бесперебойную работу, отсутствие блокировок со стороны провайдеров, Telegram или иных третьих лиц, а также не отвечает за упущенную выгоду и косвенные убытки. При нарушении условий Администрация вправе ограничить или прекратить доступ без возврата средств.</p>
+      <h4>7. Заключительные положения</h4>
+      <p>Администрация может изменять тарифы и условия, публикуя обновления в мини-приложении и боте. Продолжение использования Сервиса после изменений означает согласие с новой редакцией. Вопросы — через поддержку @tamamvpn_bot.</p>
+      <div class="doc-meta">Редакция от 16 декабря 2026 г. Контакт: @tamamvpn_bot</div>
+    `,
   };
 
   function esc(v) {
@@ -535,6 +799,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   function showScreen(name) {
     els.splash.classList.toggle("active", name === "splash");
+    els.welcome.classList.toggle("active", name === "welcome");
     els.connect.classList.toggle("active", name === "connect");
     els.dashboard.classList.toggle("active", name === "dashboard");
   }
@@ -553,7 +818,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     els.toast.textContent = text;
     els.toast.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => els.toast.classList.remove("show"), 2300);
+    toastTimer = setTimeout(() => els.toast.classList.remove("show"), 2600);
   }
 
   function isNetworkError(e) {
@@ -606,6 +871,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     throw lastErr;
   }
 
+  function postInit(path, extra) {
+    return api(path, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(Object.assign({ initData: tg ? tg.initData : "" }, extra || {})),
+    });
+  }
+
   function extractSubId(raw) {
     let s = String(raw || "").trim();
     if (!s) return "";
@@ -646,7 +919,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   function formatDate(ms) {
     try {
-      return new Date(ms).toLocaleDateString("ru-RU", { day: "numeric", month: "short", year: "numeric" });
+      return new Date(ms).toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" });
     } catch (_) {
       return new Date(ms).toLocaleDateString();
     }
@@ -664,6 +937,51 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return state.clients[state.activeIndex] || state.clients[0] || null;
   }
 
+  function isUnlimited(c) {
+    if (!c) return false;
+    const info = c.info || {};
+    const rawExp = Number(c.expiryTime) || 0;
+    const rawTotal = Number(c.totalGB) || 0;
+    const infoExp = Number(info.expire) || 0;
+    const infoTotal = Number(info.totalByte) || 0;
+    return rawExp === 0 && infoExp === 0 && rawTotal === 0 && infoTotal === 0;
+  }
+
+  function canBuy() {
+    return state.mode === "linked" && !!state.tgUser && state.plans.length > 0;
+  }
+
+  function canRotate() {
+    return state.mode === "linked" && !!state.tgUser;
+  }
+
+  function planCard(plan) {
+    const featured = plan.id === "3m";
+    return (
+      '<div class="plan-card' + (featured ? " featured" : "") + '">' +
+        '<div class="plan-top">' +
+          '<div><div class="plan-title">' + esc(plan.title) + '</div>' +
+          '<div class="plan-desc">' + esc(plan.desc || "") + '</div></div>' +
+          (plan.badge ? '<span class="plan-badge">' + esc(plan.badge) + '</span>' : "") +
+        '</div>' +
+        '<div class="plan-buy">' +
+          '<div class="plan-price"><b>' + esc(plan.stars) + '</b><span>⭐ Telegram Stars</span></div>' +
+          '<button class="btn primary plan-btn" type="button" data-action="buy-plan" data-plan="' + esc(plan.id) + '">Оплатить</button>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function docsLinksHtml() {
+    return (
+      '<span class="doc-links">' +
+        '<button type="button" data-action="docs" data-doc="privacy">Политика конфиденциальности</button>' +
+        '<span>·</span>' +
+        '<button type="button" data-action="docs" data-doc="terms">Пользовательское соглашение</button>' +
+      '</span>'
+    );
+  }
+
   function clientCard(c, idx) {
     const info = c.info || {};
     const upload = Number(info.uploadByte) || 0;
@@ -672,25 +990,64 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     const total = Number(info.totalByte) || 0;
     const enabled = c.enable !== false && info.enabled !== false;
     const online = !!info.isOnline;
-    const exp = expireInfo(info.expire);
+    const exp = expireInfo(Number(c.expiryTime) > 0 ? Number(c.expiryTime) : info.expire);
     const active = enabled && !exp.expired;
+    const unlimited = isUnlimited(c);
     const pct = total > 0 ? Math.min(100, Math.max(0, (used / total) * 100)) : 0;
     const remain = total > 0 ? Math.max(0, total - used) : 0;
     const email = c.email || (info.emails && info.emails[0]) || "VPN";
     const subUrl = c.subUrl || "";
+    const isTrial = /trial/i.test(String(c.comment || ""));
 
     const statusText = !enabled ? "Отключён" : (exp.expired ? "Истёк" : "Активен");
     const pillClass = active ? "ok" : (exp.expired ? "warn" : "off");
+    const title = active ? (online ? "VPN активен" : "VPN готов") : (exp.expired ? "Срок истёк" : "VPN отключён");
+
+    const allowPlans = canBuy() && !unlimited;
+    const allowRotate = canRotate();
+
+    let primaryBtn;
+    if (active || !allowPlans) {
+      primaryBtn =
+        '<button class="btn primary" type="button" data-action="apps" data-i="' + idx + '">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>' +
+          'Подключить VPN' +
+        '</button>';
+    } else {
+      primaryBtn =
+        '<button class="btn primary" type="button" data-action="plans">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>' +
+          'Продлить подписку' +
+        '</button>';
+    }
+
+    const secondary = [];
+    if (active && allowPlans) {
+      secondary.push(
+        '<button class="btn ghost compact" type="button" data-action="plans">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>' +
+          'Продлить' +
+        '</button>'
+      );
+    }
+    if (allowRotate) {
+      secondary.push(
+        '<button class="btn ghost compact danger-ghost" type="button" data-action="rotate" data-i="' + idx + '">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>' +
+          'Заменить ключ' +
+        '</button>'
+      );
+    }
 
     return (
       '<div class="client-block" data-index="' + idx + '">' +
-        (state.clients.length > 1 ? '<h3>Клиент: <b>' + esc(email) + '</b></h3>' : '') +
+        (state.clients.length > 1 ? '<h3>Клиент: <b>' + esc(email) + '</b></h3>' : "") +
         '<div class="hero">' +
           '<div class="hero-top">' +
             '<div>' +
-              '<div class="hero-label">' + esc(email) + '</div>' +
-              '<div class="hero-name">' + (active ? (online ? "VPN активен" : "VPN готов") : (exp.expired ? "Срок истёк" : "VPN отключён")) + '</div>' +
-              '<div class="hero-loc">🇩🇪 Германия · DE-Reality' + (online ? ' · <span style="color:var(--ok);font-weight:650">в сети</span>' : '') + '</div>' +
+              '<div class="hero-label">' + esc(email) + (isTrial ? '<span class="tag">Пробный период</span>' : "") + '</div>' +
+              '<div class="hero-name">' + title + '</div>' +
+              '<div class="hero-loc">🇩🇪 Германия · DE-Reality' + (online ? ' · <span style="color:var(--ok);font-weight:650">в сети</span>' : "") + '</div>' +
             '</div>' +
             '<span class="pill ' + pillClass + '">' + statusText + '</span>' +
           '</div>' +
@@ -701,17 +1058,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               (total > 0
                 ? '<div class="progress"><i style="width:' + pct.toFixed(1) + '%"></i></div>' +
                   '<div class="progress-meta"><span>Осталось: ' + formatBytes(remain) + '</span><span>' + pct.toFixed(0) + '%</span></div>'
-                : '') +
+                : "") +
             '</div>' +
             '<div class="stat"><div class="k">Загружено</div><div class="v">' + formatBytes(upload) + '</div></div>' +
             '<div class="stat"><div class="k">Скачано</div><div class="v">' + formatBytes(download) + '</div></div>' +
             '<div class="stat wide"><div class="k">Срок действия</div><div class="v">' + esc(exp.text) + '</div></div>' +
           '</div>' +
           '<div class="actions">' +
-            '<button class="btn primary" type="button" data-action="apps" data-i="' + idx + '">' +
-              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>' +
-              'Подключить VPN' +
-            '</button>' +
+            primaryBtn +
             '<div class="btn-row">' +
               '<button class="btn ghost" type="button" data-action="qr" data-i="' + idx + '">' +
                 '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg>' +
@@ -722,6 +1076,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 'Копировать' +
               '</button>' +
             '</div>' +
+            (secondary.length
+              ? '<div class="action-row-3" style="grid-template-columns:' + (secondary.length === 1 ? "1fr" : "1fr 1fr") + '">' + secondary.join("") + '</div>'
+              : "") +
           '</div>' +
           '<div class="link-box">' +
             '<span class="link-text">' + esc(subUrl) + '</span>' +
@@ -744,10 +1101,77 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     startTimer();
   }
 
+  function renderWelcome(errorMsg) {
+    stopTimer();
+    const first = (state.tgUser && state.tgUser.first_name) ? state.tgUser.first_name : "";
+    const trial = state.trial || { days: 3, gb: 20, available: false };
+    const plans = state.plans || [];
+    let html = "";
+
+    html +=
+      '<div class="welcome-head">' +
+        '<div class="brand-row"><div class="logo-mark" aria-hidden="true">' + LOGO_SVG + '</div><b>TAMAM <span>VPN</span></b></div>' +
+        '<h1 class="welcome-title">' + (first ? "Привет, " + esc(first) + "!" : "VPN без лишнего") + '<br><span>3 дня бесплатно</span></h1>' +
+        '<p class="welcome-sub">Личный кабинет TAMAM VPN: подключение, оплата и замена ключа прямо в Telegram.</p>' +
+      '</div>';
+
+    if (errorMsg) {
+      html +=
+        '<div class="card welcome-error">' +
+          '<h2>Не удалось загрузить</h2>' +
+          '<p>' + esc(errorMsg) + '</p>' +
+          '<div class="actions"><button class="btn primary" type="button" data-action="reload">Повторить</button></div>' +
+        '</div>';
+    } else {
+      if (trial.available) {
+        html +=
+          '<div class="card trial-card">' +
+            '<span class="trial-badge">🎁 Бесплатный доступ</span>' +
+            '<h2>Попробуйте ' + esc(trial.days) + ' дня бесплатно</h2>' +
+            '<p>Полный доступ к VPN без оплаты и автопродления. Активируется в один клик.</p>' +
+            '<ul class="trial-perks">' +
+              '<li>⏱ ' + esc(trial.days) + ' дня</li>' +
+              '<li>📶 ' + esc(trial.gb) + ' ГБ трафика</li>' +
+              '<li>🇩🇪 Германия</li>' +
+            '</ul>' +
+            '<div class="actions">' +
+              '<button class="btn primary" type="button" data-action="trial" id="trial-btn">' +
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7Z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7Z"/></svg>' +
+                'Активировать пробный период' +
+              '</button>' +
+            '</div>' +
+          '</div>';
+      } else {
+        html +=
+          '<div class="card trial-card">' +
+            '<span class="trial-badge">🚀 TAMAM VPN</span>' +
+            '<h2>Подключите VPN</h2>' +
+            '<p>Пробный период уже использован. Выберите тариф ниже — подписка активируется сразу после оплаты.</p>' +
+          '</div>';
+      }
+
+      if (plans.length) {
+        html +=
+          '<div class="section-title"><h2>Тарифы</h2><span>оплата через Telegram Stars ⭐</span></div>' +
+          '<div>' + plans.map(planCard).join("") + '</div>';
+      }
+
+      html +=
+        '<button class="link-btn" type="button" data-action="show-manual">У меня уже есть подписка — вставить ссылку</button>' +
+        '<div class="footer-note">' + docsLinksHtml() +
+          '<span>Поддержка: <a href="https://t.me/tamamvpn_bot" target="_blank" rel="noopener">@tamamvpn_bot</a></span>' +
+        '</div>';
+    }
+
+    els.welcome.innerHTML = html;
+    showScreen("welcome");
+  }
+
   function showConnect(errorMsg) {
     stopTimer();
     els.connectError.textContent = errorMsg || "";
     els.connectError.classList.toggle("show", !!errorMsg);
+    els.connectBack.classList.toggle("hidden", !state.tgUser);
     showScreen("connect");
     setTimeout(() => { try { els.subInput.focus({ preventScroll: true }); } catch (_) {} }, 250);
   }
@@ -778,17 +1202,24 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     els.refreshBtn.classList.add("spinning");
     try {
       if (state.mode === "linked" && tg && tg.initData) {
-        const res = await api("/api/me", {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({ initData: tg.initData }),
-        });
-        if (res.linked && res.clients && res.clients.length) {
-          state.clients = res.clients;
+        const res = await postInit("/api/me");
+        state.tgUser = res.tgUser || state.tgUser;
+        state.plans = res.plans || state.plans;
+        state.trial = res.trial || state.trial;
+        if (res.client) {
+          state.clients = [res.client];
+        } else {
+          state.clients = [];
+          state.mode = "welcome";
+          renderWelcome("");
+          if (!silent) showToast("Данные обновлены");
+          return;
         }
       } else if (state.mode === "manual" && state.subId) {
         const res = await api("/api/sub?id=" + encodeURIComponent(state.subId));
         state.clients = [res.client];
+      } else {
+        return;
       }
       if (state.clients.length) {
         renderDashboard();
@@ -803,62 +1234,88 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
   }
 
-  async function loadBySubId(subId, fromUrl) {
+  async function loadBySubId(subId) {
     const res = await api("/api/sub?id=" + encodeURIComponent(subId));
     state.clients = [res.client];
     state.mode = "manual";
     state.subId = subId;
-    state.tgUser = null;
     try { localStorage.setItem("tamam_sub_id", subId); } catch (_) {}
     renderDashboard();
   }
 
   async function init() {
     showScreen("splash");
+    stopTimer();
     state.clients = [];
     state.mode = null;
     state.subId = null;
+    state.plans = [];
+    state.trial = null;
+    state.tgUser = null;
+    state.activeIndex = 0;
 
     const startSub = extractSubId(urlSubParam());
-    let linked = false;
+    let meRes = null;
     let meError = "";
 
     if (tg && tg.initData) {
       try {
-        const res = await api("/api/me", {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({ initData: tg.initData }),
-        });
-        state.tgUser = res.tgUser || null;
-        if (res.linked && res.clients && res.clients.length) {
-          state.clients = res.clients;
-          state.mode = "linked";
-          linked = true;
-          renderDashboard();
-        }
+        meRes = await postInit("/api/me");
+        state.tgUser = meRes.tgUser || null;
+        state.plans = meRes.plans || [];
+        state.trial = meRes.trial || null;
       } catch (e) {
         meError = (e && e.message) || "Не удалось загрузить профиль";
       }
     }
 
-    if (!linked) {
-      let candidate = startSub;
-      if (!candidate) {
-        try { candidate = extractSubId(localStorage.getItem("tamam_sub_id") || ""); } catch (_) { candidate = ""; }
-      }
+    if (meRes && meRes.client) {
+      state.clients = [meRes.client];
+      state.mode = "linked";
+      renderDashboard();
+      return;
+    }
+
+    let candidate = startSub;
+    if (!candidate) {
+      try { candidate = extractSubId(localStorage.getItem("tamam_sub_id") || ""); } catch (_) { candidate = ""; }
+    }
+
+    if (meRes && !meRes.client) {
       if (candidate) {
         try {
-          await loadBySubId(candidate, !!startSub);
+          await loadBySubId(candidate);
           return;
         } catch (e) {
           try { localStorage.removeItem("tamam_sub_id"); } catch (_) {}
-          showConnect(startSub ? "Ссылка не подошла: " + ((e && e.message) || "проверьте её полностью") : "");
-          return;
+          if (startSub) {
+            showConnect("Ссылка не подошла: " + ((e && e.message) || "проверьте её полностью"));
+            return;
+          }
         }
       }
-      showConnect(meError || "");
+      state.mode = "welcome";
+      renderWelcome("");
+      return;
     }
+
+    if (meError) {
+      showConnect(meError);
+      return;
+    }
+
+    if (candidate) {
+      try {
+        await loadBySubId(candidate);
+        return;
+      } catch (e) {
+        try { localStorage.removeItem("tamam_sub_id"); } catch (_) {}
+        showConnect(startSub ? "Ссылка не подошла: " + ((e && e.message) || "проверьте её полностью") : "");
+        return;
+      }
+    }
+
+    showConnect("");
   }
 
   async function copyText(text) {
@@ -896,7 +1353,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
 
   function closeSheets() {
-    [els.sheetQr, els.sheetApps].forEach((s) => {
+    [els.sheetQr, els.sheetApps, els.sheetPlans, els.sheetDocs, els.sheetConfirm].forEach((s) => {
+      if (!s) return;
       s.classList.remove("open");
       s.setAttribute("aria-hidden", "true");
     });
@@ -935,6 +1393,173 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     openSheet(els.sheetQr);
   }
 
+  function openPlans() {
+    if (!state.plans.length) {
+      showToast("Тарифы временно недоступны");
+      return;
+    }
+    els.plansList.innerHTML = state.plans.map(planCard).join("");
+    haptic("light");
+    openSheet(els.sheetPlans);
+  }
+
+  function openDocs(docKey) {
+    state.activeDoc = docKey === "terms" ? "terms" : "privacy";
+    document.querySelectorAll(".doc-tab").forEach((tab) => {
+      tab.classList.toggle("active", tab.getAttribute("data-doc") === state.activeDoc);
+    });
+    els.docsContent.innerHTML = DOCS[state.activeDoc] || "";
+    els.docsContent.scrollTop = 0;
+    openSheet(els.sheetDocs);
+  }
+
+  function setDocTab(docKey) {
+    state.activeDoc = docKey === "terms" ? "terms" : "privacy";
+    document.querySelectorAll(".doc-tab").forEach((tab) => {
+      tab.classList.toggle("active", tab.getAttribute("data-doc") === state.activeDoc);
+    });
+    els.docsContent.innerHTML = DOCS[state.activeDoc] || "";
+    els.docsContent.scrollTop = 0;
+    haptic("light");
+  }
+
+  async function activateTrial(btn) {
+    if (!tg || !tg.initData) {
+      showToast("Откройте приложение из Telegram");
+      return;
+    }
+    if (btn.disabled) return;
+    const original = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner" style="width:18px;height:18px;border-width:2px"></span> Активируем…';
+    try {
+      const res = await postInit("/api/trial");
+      state.clients = [res.client];
+      state.mode = "linked";
+      if (state.trial) state.trial.available = false;
+      haptic("success");
+      renderDashboard();
+      showToast("Пробный период активирован на 3 дня");
+    } catch (e) {
+      haptic("error");
+      showToast((e && e.message) || "Не удалось активировать пробный период");
+      btn.disabled = false;
+      btn.innerHTML = original;
+    }
+  }
+
+  function resetBuyButtons() {
+    state.buying = false;
+    document.querySelectorAll('[data-action="buy-plan"]').forEach((b) => {
+      b.disabled = false;
+      b.textContent = "Оплатить";
+    });
+  }
+
+  async function waitForPayment(oldExpiry) {
+    for (let i = 0; i < 8; i++) {
+      await new Promise((resolve) => setTimeout(resolve, i === 0 ? 1500 : 1300));
+      try {
+        const res = await postInit("/api/me");
+        state.tgUser = res.tgUser || state.tgUser;
+        state.plans = res.plans || state.plans;
+        state.trial = res.trial || state.trial;
+        if (res.client) {
+          const newExpiry = Number(res.client.expiryTime) || 0;
+          state.clients = [res.client];
+          state.mode = "linked";
+          renderDashboard();
+          if (newExpiry > 0 && newExpiry !== oldExpiry) {
+            showToast("Подписка продлена!");
+            return;
+          }
+        }
+      } catch (_) {}
+    }
+    renderDashboard();
+    showToast("Оплата принята. Если срок ещё не изменился — обновите экран через минуту.");
+  }
+
+  async function buyPlan(planId, btn) {
+    if (state.buying) return;
+    if (!tg || !tg.initData) {
+      showToast("Откройте приложение из Telegram");
+      return;
+    }
+    state.buying = true;
+    const oldExpiry = Number((activeClient() || {}).expiryTime) || 0;
+    document.querySelectorAll('[data-action="buy-plan"]').forEach((b) => { b.disabled = true; });
+    if (btn) btn.textContent = "Создаём счёт…";
+    try {
+      const res = await postInit("/api/invoice", { plan: planId });
+      const finish = async (status) => {
+        resetBuyButtons();
+        if (status === "paid") {
+          haptic("success");
+          showToast("Оплата прошла! Активируем подписку…");
+          await waitForPayment(oldExpiry);
+          closeSheets();
+        } else if (status === "cancelled") {
+          showToast("Оплата отменена");
+        } else if (status === "failed") {
+          haptic("error");
+          showToast("Оплата не прошла");
+        } else if (status === "pending") {
+          showToast("Платёж обрабатывается…");
+        }
+      };
+      if (typeof tg.openInvoice === "function") {
+        tg.openInvoice(res.url, (status) => { finish(status); });
+      } else if (typeof tg.openTelegramLink === "function") {
+        tg.openTelegramLink(res.url);
+        resetBuyButtons();
+      } else {
+        window.open(res.url, "_blank");
+        resetBuyButtons();
+      }
+    } catch (e) {
+      resetBuyButtons();
+      haptic("error");
+      showToast((e && e.message) || "Не удалось создать счёт");
+    }
+  }
+
+  function openConfirmRotate(i) {
+    selectClient(i);
+    els.confirmTitle.textContent = "Заменить ключ?";
+    els.confirmText.textContent = "Старый ключ и ссылка подписки перестанут работать. Срок и трафик сохранятся, новый ключ появится сразу после замены.";
+    els.confirmYes.textContent = "Заменить";
+    els.confirmYes.disabled = false;
+    haptic("light");
+    openSheet(els.sheetConfirm);
+  }
+
+  async function confirmRotate() {
+    if (state.rotating) return;
+    if (!tg || !tg.initData) {
+      showToast("Откройте приложение из Telegram");
+      return;
+    }
+    state.rotating = true;
+    els.confirmYes.disabled = true;
+    els.confirmYes.textContent = "Меняем…";
+    try {
+      const res = await postInit("/api/rotate");
+      state.clients[state.activeIndex] = res.client;
+      state.rotating = false;
+      closeSheets();
+      haptic("success");
+      renderDashboard();
+      showToast("Ключ заменён. Старая ссылка отключена.");
+    } catch (e) {
+      state.rotating = false;
+      els.confirmYes.disabled = false;
+      els.confirmYes.textContent = "Заменить";
+      haptic("error");
+      showToast((e && e.message) || "Не удалось заменить ключ");
+    }
+  }
+
   // Event delegation
   document.addEventListener("click", (ev) => {
     const closeBtn = ev.target.closest("[data-close]");
@@ -950,6 +1575,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (!btn) return;
     const action = btn.getAttribute("data-action");
     const i = btn.getAttribute("data-i");
+
     if (action === "apps") {
       openApps(i);
     } else if (action === "qr") {
@@ -965,6 +1591,30 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       openQr(state.activeIndex);
     } else if (action === "retry") {
       refresh(false);
+    } else if (action === "trial") {
+      activateTrial(btn);
+    } else if (action === "plans") {
+      openPlans();
+    } else if (action === "buy-plan") {
+      buyPlan(btn.getAttribute("data-plan"), btn);
+    } else if (action === "rotate") {
+      openConfirmRotate(i);
+    } else if (action === "confirm-yes") {
+      confirmRotate();
+    } else if (action === "confirm-no") {
+      closeSheets();
+    } else if (action === "docs") {
+      closeSheets();
+      openDocs(btn.getAttribute("data-doc"));
+    } else if (action === "doc-tab") {
+      setDocTab(btn.getAttribute("data-doc"));
+    } else if (action === "reload") {
+      init();
+    } else if (action === "back-welcome") {
+      if (state.tgUser) renderWelcome("");
+      else showConnect("");
+    } else if (action === "show-manual") {
+      showConnect("");
     }
   });
 
@@ -981,7 +1631,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     els.connectBtn.disabled = true;
     els.connectError.classList.remove("show");
     try {
-      await loadBySubId(subId, false);
+      await loadBySubId(subId);
       haptic("success");
     } catch (e) {
       els.connectError.textContent = "Не удалось открыть подписку: " + ((e && e.message) || "проверьте ссылку");
