@@ -477,6 +477,35 @@ a { color: inherit; text-decoration: none; }
 .hero-loc .loc-online { color: var(--ok); font-weight: 650; margin-left: 6px; }
 .btn { white-space: nowrap; }
 .btn.compact { font-size: 13px; padding: 0 10px; }
+
+/* --- v4: device management --- */
+.device-btn { width: 100%; margin-top: 10px; }
+.device-row {
+  display: flex; align-items: center; gap: 11px;
+  padding: 12px; border-radius: 16px; margin-top: 9px;
+  background: rgba(255, 255, 255, 0.045); border: 1px solid var(--stroke);
+}
+.device-ico {
+  width: 38px; height: 38px; border-radius: 12px; flex: 0 0 auto;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(123, 97, 255, 0.16); font-size: 18px;
+}
+.device-info { flex: 1; min-width: 0; }
+.device-info b { display: block; font-size: 13px; font-weight: 700; overflow-wrap: anywhere; }
+.device-info small { display: block; font-size: 11px; color: var(--muted); margin-top: 3px; overflow-wrap: anywhere; line-height: 1.35; }
+.device-remove {
+  flex: 0 0 auto; padding: 8px 10px; border-radius: 10px;
+  font-size: 11.5px; font-weight: 700; white-space: nowrap;
+  color: #fecdd3; background: rgba(251, 113, 133, 0.1);
+  border: 1px solid rgba(251, 113, 133, 0.28);
+}
+.device-empty {
+  margin-top: 8px; padding: 16px; border-radius: 16px;
+  border: 1px dashed var(--stroke-strong); color: var(--muted);
+  font-size: 12.5px; line-height: 1.5; text-align: center;
+}
+#devices-actions { margin-top: 12px; }
+#devices-actions .btn { width: 100%; }
 </style>
 </head>
 <body>
@@ -600,7 +629,7 @@ a { color: inherit; text-decoration: none; }
         <button class="sheet-close" type="button" data-close aria-label="Закрыть">×</button>
       </div>
       <ol class="steps">
-        <li><i>1</i><span>Установите приложение: <b>Happ</b> или <b>Incy</b>. Incy работает на iPhone, iPad, Android, Windows, macOS, Linux, Android TV и Apple TV.</span></li>
+        <li><i>1</i><span>Установите приложение: <b>Happ</b> или <b>Incy</b>. Работает на iPhone, iPad, Android, Windows, macOS, Linux, Android TV и Apple TV.</span></li>
         <li><i>2</i><span>Нажмите «Открыть» в Happ или Incy — подписка добавится автоматически. Либо скопируйте ссылку и вставьте её вручную.</span></li>
         <li><i>3</i><span>Включите VPN и проверьте подключение. Если не работает — обновите подписку в приложении.</span></li>
       </ol>
@@ -611,15 +640,15 @@ a { color: inherit; text-decoration: none; }
           <b>Happ</b>
           <small>iPhone, iPad, Android, Windows, macOS, Linux, ТВ</small>
         </div>
-        <a id="happ-link" class="app-link" href="#">Открыть</a>
+        <a id="happ-link" class="app-link" href="#" data-action="open-app" data-app="happ">Открыть</a>
       </div>
       <div class="app-row">
         <div class="app-ico" aria-hidden="true">🛰</div>
         <div class="app-info">
           <b>Incy</b>
-          <small>iPhone, iPad, Android, Windows, macOS, Linux, ТВ</small>
+          <small>iPhone, iPad, Android, Windows, macOS, Linux, ТВ · включите передачу HWID в настройках</small>
         </div>
-        <a id="incy-link" class="app-link" href="#">Открыть</a>
+        <a id="incy-link" class="app-link" href="#" data-action="open-app" data-app="incy">Открыть</a>
       </div>
       <div class="link-box">
         <span id="apps-link-text" class="link-text"></span>
@@ -664,6 +693,23 @@ a { color: inherit; text-decoration: none; }
         <button type="button" class="doc-tab" data-action="doc-tab" data-doc="terms">Пользовательское соглашение</button>
       </div>
       <div id="docs-content" class="doc-content"></div>
+    </div>
+  </div>
+
+  <!-- Devices sheet -->
+  <div id="sheet-devices" class="sheet-backdrop" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="devices-title">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3 id="devices-title">Устройства</h3>
+        <button class="sheet-close" type="button" data-close aria-label="Закрыть">×</button>
+      </div>
+      <p id="devices-sub" class="sheet-sub"></p>
+      <div id="devices-list"></div>
+      <div id="devices-actions" class="actions hidden">
+        <button class="btn ghost compact danger-ghost" type="button" data-action="device-clear">Отвязать все устройства</button>
+      </div>
+      <div class="sheet-note">Устройства определяются по HWID, который передаёт приложение (Happ — автоматически, в Incy включите передачу HWID в настройках). После отвязки устройство освобождает слот, но уже сохранённый ключ в нём продолжит работать до обновления подписки или замены ключа.</div>
     </div>
   </div>
 
@@ -723,6 +769,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     timer: null,
     buying: false,
     rotating: false,
+    confirmHandler: null,
+    confirmBusy: false,
   };
 
   const els = {
@@ -747,6 +795,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     plansList: $("#plans-list"),
     sheetDocs: $("#sheet-docs"),
     docsContent: $("#docs-content"),
+    sheetDevices: $("#sheet-devices"),
+    devicesSub: $("#devices-sub"),
+    devicesList: $("#devices-list"),
+    devicesActions: $("#devices-actions"),
     sheetConfirm: $("#sheet-confirm"),
     confirmTitle: $("#confirm-title"),
     confirmText: $("#confirm-text"),
@@ -799,6 +851,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       <p>Пользователь может бесплатно заменить ключ (UUID и ссылку подписки) в мини-приложении. После замены старый ключ и старая ссылка перестают работать; срок и оплаченный трафик сохраняются.</p>
       <h4>5. Права и обязанности пользователя</h4>
       <p>Пользователь обязуется использовать Сервис только в личных законных целях, соблюдать законодательство своей юрисдикции и не использовать VPN для спама, мошенничества, распространения вредоносного ПО, запрещённого контента, атак на сети и иных противоправных действий. Запрещается публиковать ключи в открытом доступе и передавать их третьим лицам.</p>
+      <p>Подписка рассчитана на личное использование: на пробном периоде можно привязать 1 устройство, на платных тарифах — до 3 устройств. Учёт устройств ведётся по HWID, который передаёт приложение; отвязать устройство можно в разделе «Устройства» личного кабинета.</p>
       <h4>6. Ограничение ответственности</h4>
       <p>Сервис предоставляется «как есть». Администрация не гарантирует бесперебойную работу, отсутствие блокировок со стороны провайдеров, Telegram или иных третьих лиц, а также не отвечает за упущенную выгоду и косвенные убытки. При нарушении условий Администрация вправе ограничить или прекратить доступ без возврата средств.</p>
       <h4>7. Заключительные положения</h4>
@@ -1022,6 +1075,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
     const allowPlans = canBuy() && !unlimited;
     const allowRotate = canRotate();
+    const devices = Array.isArray(c.devices) ? c.devices : [];
+    const hwidLimit = Number(c.limitHwid) || 0;
 
     let primaryBtn;
     if (active || !allowPlans) {
@@ -1094,10 +1149,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             (secondary.length
               ? '<div class="action-row-3" style="grid-template-columns:' + (secondary.length === 1 ? "1fr" : "1fr 1fr") + '">' + secondary.join("") + '</div>'
               : "") +
-          '</div>' +
-          '<div class="link-box">' +
-            '<span class="link-text">' + esc(subUrl) + '</span>' +
-            '<button type="button" data-action="copy" data-i="' + idx + '" aria-label="Скопировать ссылку подписки">Копировать</button>' +
+            (state.mode === "linked"
+              ? '<button class="btn ghost compact device-btn" type="button" data-action="devices">' +
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>' +
+                  'Устройства · ' + devices.length + (hwidLimit > 0 ? ' из ' + hwidLimit : ' · без лимита') +
+                '</button>'
+              : "") +
           '</div>' +
         '</div>' +
       '</div>'
@@ -1143,11 +1200,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           '<div class="card trial-card">' +
             '<span class="trial-badge">🎁 Бесплатный доступ</span>' +
             '<h2>Попробуйте ' + esc(trial.days) + ' дня бесплатно</h2>' +
-            '<p>Полный безлимитный доступ к VPN без оплаты и автопродления. Активируется в один клик.</p>' +
+            '<p>Полный безлимитный доступ к VPN на ' + esc(trial.days) + ' дня и 1 устройство. Без оплаты и автопродления — активируется в один клик.</p>' +
             '<ul class="trial-perks">' +
               '<li>⏱ ' + esc(trial.days) + ' дня</li>' +
               '<li>♾ Безлимитный трафик</li>' +
-              '<li>🇩🇪 Германия</li>' +
+              '<li>📱 1 устройство</li>' +
             '</ul>' +
             '<div class="actions">' +
               '<button class="btn primary" type="button" data-action="trial" id="trial-btn">' +
@@ -1368,11 +1425,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
 
   function closeSheets() {
-    [els.sheetQr, els.sheetApps, els.sheetPlans, els.sheetDocs, els.sheetConfirm].forEach((s) => {
+    [els.sheetQr, els.sheetApps, els.sheetPlans, els.sheetDocs, els.sheetDevices, els.sheetConfirm].forEach((s) => {
       if (!s) return;
       s.classList.remove("open");
       s.setAttribute("aria-hidden", "true");
     });
+    state.confirmHandler = null;
+  }
+
+  function closeSheetConfirmOnly() {
+    if (!els.sheetConfirm) return;
+    els.sheetConfirm.classList.remove("open");
+    els.sheetConfirm.setAttribute("aria-hidden", "true");
+    state.confirmHandler = null;
   }
 
   function selectClient(i) {
@@ -1390,6 +1455,26 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (els.incyLink) els.incyLink.href = "incy://import/" + (c.subUrl || "");
     haptic("light");
     openSheet(els.sheetApps);
+  }
+
+  function openExternalApp(app) {
+    const c = activeClient();
+    if (!c || !c.subUrl) return;
+    const subUrl = c.subUrl;
+    const deep = app === "incy" ? "incy://import/" + subUrl : "happ://add/" + subUrl;
+    // iOS Telegram WebView blocks direct custom schemes; open a same-origin HTTPS bridge in the browser,
+    // where window.location.href = deep link reliably launches Happ / Incy.
+    try {
+      const base = location.href.split("#")[0].split("?")[0];
+      const bridge = new URL("open.html?app=" + encodeURIComponent(app) + "&sub=" + encodeURIComponent(subUrl), base).toString();
+      if (tg && typeof tg.openLink === "function") {
+        tg.openLink(bridge);
+        return;
+      }
+      window.location.href = bridge;
+      return;
+    } catch (_) {}
+    try { window.location.href = deep; } catch (_) {}
   }
 
   function openQr(i) {
@@ -1540,40 +1625,189 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
   }
 
-  function openConfirmRotate(i) {
-    selectClient(i);
-    els.confirmTitle.textContent = "Заменить ключ?";
-    els.confirmText.textContent = "Старый ключ и ссылка подписки перестанут работать. Срок и трафик сохранятся, новый ключ появится сразу после замены.";
-    els.confirmYes.textContent = "Заменить";
+  function deviceTitle(d) {
+    const model = d.deviceModel || "";
+    const os = [d.deviceOs, d.osVersion].filter(Boolean).join(" ");
+    if (model && os) return model + " · " + os;
+    return model || os || "Устройство";
+  }
+
+  function deviceApp(d) {
+    const ua = String(d.userAgent || "");
+    return ua.split("/")[0] || "VPN";
+  }
+
+  function formatSeen(ms) {
+    if (!ms) return "—";
+    try {
+      return new Date(ms).toLocaleString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function renderDevicesSheet() {
+    const c = activeClient();
+    if (!c) return;
+    const devices = Array.isArray(c.devices) ? c.devices : [];
+    const limit = Number(c.limitHwid) || 0;
+    els.devicesSub.textContent = limit > 0
+      ? "Привязано " + devices.length + " из " + limit + ". Отвяжите ненужное устройство, чтобы освободить слот."
+      : "Привязано устройств: " + devices.length + ". Лимит устройств не установлен.";
+    if (!devices.length) {
+      els.devicesList.innerHTML = '<div class="device-empty">Устройства ещё не привязаны. Подключите подписку в Happ или Incy и обновите её — устройство появится здесь.</div>';
+      els.devicesActions.classList.add("hidden");
+      return;
+    }
+    els.devicesList.innerHTML = devices.map((d) => {
+      const id = Number(d.id);
+      return (
+        '<div class="device-row">' +
+          '<div class="device-ico" aria-hidden="true">📱</div>' +
+          '<div class="device-info">' +
+            '<b>' + esc(deviceTitle(d)) + '</b>' +
+            '<small>' + esc(deviceApp(d)) + (d.fingerprint ? ' · ' + esc(d.fingerprint) : '') + '</small>' +
+            '<small>Активность: ' + esc(formatSeen(d.lastSeen)) + '</small>' +
+          '</div>' +
+          '<button class="device-remove" type="button" data-action="device-remove" data-id="' + id + '">Отвязать</button>' +
+        '</div>'
+      );
+    }).join("");
+    els.devicesActions.classList.remove("hidden");
+  }
+
+  async function openDevices() {
+    if (state.mode !== "linked" || !tg || !tg.initData) {
+      showToast("Откройте приложение из Telegram");
+      return;
+    }
+    renderDevicesSheet();
+    haptic("light");
+    openSheet(els.sheetDevices);
+    try {
+      const res = await postInit("/api/devices");
+      applyDevicesResponse(res);
+      renderDashboard();
+      renderDevicesSheet();
+    } catch (e) {
+      showToast((e && e.message) || "Не удалось загрузить устройства");
+    }
+  }
+
+  function applyDevicesResponse(res) {
+    const c = activeClient();
+    if (!c) return;
+    c.devices = Array.isArray(res.devices) ? res.devices : [];
+    if (res.limit !== undefined) c.limitHwid = Number(res.limit) || 0;
+  }
+
+  function openConfirm(opts) {
+    state.confirmHandler = opts.onConfirm || null;
+    els.confirmTitle.textContent = opts.title || "Подтвердите действие";
+    els.confirmText.textContent = opts.text || "";
+    els.confirmYes.textContent = opts.confirmText || "Подтвердить";
     els.confirmYes.disabled = false;
     haptic("light");
     openSheet(els.sheetConfirm);
   }
 
-  async function confirmRotate() {
-    if (state.rotating) return;
-    if (!tg || !tg.initData) {
-      showToast("Откройте приложение из Telegram");
-      return;
-    }
-    state.rotating = true;
-    els.confirmYes.disabled = true;
-    els.confirmYes.textContent = "Меняем…";
+  async function runConfirm() {
+    if (state.confirmBusy || typeof state.confirmHandler !== "function") return;
+    state.confirmBusy = true;
     try {
-      const res = await postInit("/api/rotate");
-      state.clients[state.activeIndex] = res.client;
-      state.rotating = false;
-      closeSheets();
-      haptic("success");
-      renderDashboard();
-      showToast("Ключ заменён. Старая ссылка отключена.");
-    } catch (e) {
-      state.rotating = false;
-      els.confirmYes.disabled = false;
-      els.confirmYes.textContent = "Заменить";
-      haptic("error");
-      showToast((e && e.message) || "Не удалось заменить ключ");
+      await state.confirmHandler();
+    } finally {
+      state.confirmBusy = false;
+      if (els.confirmYes) {
+        els.confirmYes.disabled = false;
+        els.confirmYes.textContent = "Подтвердить";
+      }
     }
+  }
+
+  function openConfirmRotate(i) {
+    selectClient(i);
+    openConfirm({
+      title: "Заменить ключ?",
+      text: "Старый ключ и ссылка подписки перестанут работать. Привязанные устройства также будут отвязаны. Срок и трафик сохранятся.",
+      confirmText: "Заменить",
+      onConfirm: async () => {
+        if (!tg || !tg.initData) { showToast("Откройте приложение из Telegram"); return; }
+        els.confirmYes.disabled = true;
+        els.confirmYes.textContent = "Меняем…";
+        try {
+          const res = await postInit("/api/rotate");
+          state.clients[state.activeIndex] = res.client;
+          closeSheets();
+          haptic("success");
+          renderDashboard();
+          showToast("Ключ заменён. Старая ссылка и устройства отключены.");
+        } catch (e) {
+          els.confirmYes.disabled = false;
+          els.confirmYes.textContent = "Заменить";
+          haptic("error");
+          showToast((e && e.message) || "Не удалось заменить ключ");
+        }
+      },
+    });
+  }
+
+  function openConfirmRemoveDevice(id) {
+    const c = activeClient();
+    const d = (c && Array.isArray(c.devices) ? c.devices : []).find((x) => Number(x.id) === Number(id));
+    openConfirm({
+      title: "Отвязать устройство?",
+      text: (d ? deviceTitle(d) + ". " : "") + "Устройство освободит слот в подписке. При следующем обновлении подписки оно сможет привязаться снова.",
+      confirmText: "Отвязать",
+      onConfirm: async () => {
+        els.confirmYes.disabled = true;
+        els.confirmYes.textContent = "Отвязываем…";
+        try {
+          const res = await postInit("/api/device/remove", { id: Number(id) });
+          applyDevicesResponse(res);
+          closeSheets();
+          renderDashboard();
+          renderDevicesSheet();
+          openSheet(els.sheetDevices);
+          haptic("success");
+          showToast("Устройство отвязано");
+        } catch (e) {
+          els.confirmYes.disabled = false;
+          els.confirmYes.textContent = "Отвязать";
+          haptic("error");
+          showToast((e && e.message) || "Не удалось отвязать устройство");
+        }
+      },
+    });
+  }
+
+  function openConfirmClearDevices() {
+    const c = activeClient();
+    const count = c && Array.isArray(c.devices) ? c.devices.length : 0;
+    openConfirm({
+      title: "Отвязать все устройства?",
+      text: "Будут отвязаны все устройства (" + count + "). Они освободят слоты и смогут привязаться заново при следующем обновлении подписки.",
+      confirmText: "Отвязать все",
+      onConfirm: async () => {
+        els.confirmYes.disabled = true;
+        els.confirmYes.textContent = "Отвязываем…";
+        try {
+          const res = await postInit("/api/devices/clear");
+          applyDevicesResponse(res);
+          closeSheets();
+          renderDashboard();
+          renderDevicesSheet();
+          openSheet(els.sheetDevices);
+          haptic("success");
+          showToast("Все устройства отвязаны");
+        } catch (e) {
+          els.confirmYes.disabled = false;
+          els.confirmYes.textContent = "Отвязать все";
+          haptic("error");
+          showToast((e && e.message) || "Не удалось отвязать устройства");
+        }
+      },
+    });
   }
 
   // Event delegation
@@ -1613,12 +1847,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       openPlans();
     } else if (action === "buy-plan") {
       buyPlan(btn.getAttribute("data-plan"), btn);
+    } else if (action === "open-app") {
+      ev.preventDefault();
+      openExternalApp(btn.getAttribute("data-app"));
     } else if (action === "rotate") {
       openConfirmRotate(i);
+    } else if (action === "devices") {
+      openDevices();
+    } else if (action === "device-remove") {
+      openConfirmRemoveDevice(btn.getAttribute("data-id"));
+    } else if (action === "device-clear") {
+      openConfirmClearDevices();
     } else if (action === "confirm-yes") {
-      confirmRotate();
+      runConfirm();
     } else if (action === "confirm-no") {
-      closeSheets();
+      closeSheetConfirmOnly();
     } else if (action === "docs") {
       closeSheets();
       openDocs(btn.getAttribute("data-doc"));
