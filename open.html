@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <title>TAMAM VPN — Открыть приложение</title>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; min-height: 100%; background: #070915; color: #f4f6ff; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Arial, sans-serif; }
+    body { background: radial-gradient(120% 60% at 50% -10%, rgba(123,97,255,.28), transparent 60%), radial-gradient(90% 50% at 100% 110%, rgba(45,226,230,.13), transparent 60%), #070915; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .card { width: 100%; max-width: 430px; background: rgba(20,25,48,.82); border: 1px solid rgba(255,255,255,.12); border-radius: 24px; padding: 22px 18px; box-shadow: 0 20px 50px rgba(0,0,0,.45); text-align: center; }
+    .logo { width: 62px; height: 62px; margin: 0 auto 14px; border-radius: 19px; background: linear-gradient(135deg, #7b61ff, #4f46e5 45%, #2de2e6 120%); display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 30px rgba(93,76,255,.4); }
+    .logo svg { width: 34px; height: 34px; }
+    h1 { margin: 0 0 8px; font-size: 21px; font-weight: 800; }
+    p { margin: 0 0 14px; font-size: 13.5px; line-height: 1.5; color: #a8b1d1; }
+    .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; border-radius: 16px; font-size: 15px; font-weight: 700; text-decoration: none; color: #fff; border: 0; cursor: pointer; padding: 0 16px; }
+    .btn.primary { background: linear-gradient(135deg, #7b61ff, #5b4bff 48%, #19c8d8 130%); box-shadow: 0 12px 28px rgba(91,75,255,.38); margin-bottom: 10px; }
+    .btn.ghost { background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.16); }
+    .secondary { margin-top: 10px; font-size: 12px; color: #8f98b8; line-height: 1.5; }
+    .hint { margin-top: 12px; font-size: 11.5px; color: #7d86a6; line-height: 1.45; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5 4.5 5.6v5.9c0 4.4 3 8.2 7.5 10 4.5-1.8 7.5-5.6 7.5-10V5.6L12 2.5Z" fill="rgba(255,255,255,.16)" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="m12.7 7.3-3.2 5.2h2.4l-.6 4.2 3.3-5.3h-2.4l.5-4.1Z" fill="#fff"/></svg>
+    </div>
+    <h1 id="title">Открываем приложение…</h1>
+    <p id="desc">Сейчас откроется VPN-клиент и добавит вашу подписку автоматически.</p>
+    <a id="open-btn" class="btn primary" href="#">Открыть</a>
+    <button id="copy-btn" class="btn ghost" type="button">Скопировать ссылку подписки</button>
+    <div class="secondary" id="copied" style="display:none;color:#34d399;font-weight:600;">Ссылка скопирована</div>
+    <div class="hint" id="hint">Если приложение не открылось автоматически — нажмите кнопку выше. Если приложение не установлено, установите его из App Store / Google Play / официального сайта.</div>
+  </main>
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search);
+      var app = (q.get("app") || "happ").toLowerCase() === "incy" ? "incy" : "happ";
+      var sub = q.get("sub") || "";
+      var direct = q.get("url") || "";
+      var deep = direct || (app === "incy" ? "incy://import/" + sub : "happ://add/" + sub);
+      var name = app === "incy" ? "Incy" : "Happ";
+      document.title = "TAMAM VPN — Открыть в " + name;
+      document.getElementById("title").textContent = "Открыть в " + name;
+      document.getElementById("desc").textContent = "Нажмите кнопку ниже — " + name + " откроется и добавит вашу подписку автоматически.";
+      document.getElementById("open-btn").textContent = "Открыть в " + name;
+      var btn = document.getElementById("open-btn");
+      btn.href = deep;
+      var copyBtn = document.getElementById("copy-btn");
+      copyBtn.addEventListener("click", function () {
+        var text = sub || deep;
+        var done = function () {
+          document.getElementById("copied").style.display = "block";
+          copyBtn.textContent = "Ссылка скопирована";
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallback(text, done); });
+        } else fallback(text, done);
+      });
+      function fallback(text, done) {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); done();
+        } catch (e) {}
+      }
+      if (deep && deep.indexOf("://") > 0) {
+        setTimeout(function () { try { window.location.href = deep; } catch (e) {} }, 350);
+      }
+    })();
+  </script>
+</body>
+</html>
