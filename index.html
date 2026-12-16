@@ -459,6 +459,22 @@ a { color: inherit; text-decoration: none; }
 .doc-content ul { margin: 4px 0 10px; padding-left: 18px; }
 .doc-content li { margin: 4px 0; }
 .doc-meta { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--stroke); font-size: 11.5px; color: var(--muted2); }
+
+/* --- v3: single-line location/status, no extra traffic tiles --- */
+.hero-top { align-items: flex-start; }
+.hero-headline { flex: 1 1 auto; min-width: 0; }
+.hero-top .pill { flex: 0 0 auto; }
+.hero-loc {
+  display: block;
+  margin-top: 9px;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hero-loc .loc-online { color: var(--ok); font-weight: 650; margin-left: 6px; }
 </style>
 </head>
 <body>
@@ -582,8 +598,8 @@ a { color: inherit; text-decoration: none; }
         <button class="sheet-close" type="button" data-close aria-label="Закрыть">×</button>
       </div>
       <ol class="steps">
-        <li><i>1</i><span>Установите приложение: <b>Happ</b> (iPhone, Android, Mac, Windows), <b>v2rayTun</b>, <b>Hiddify</b>, <b>Streisand</b> или <b>v2rayNG</b>.</span></li>
-        <li><i>2</i><span>Нажмите «Открыть в Happ» или скопируйте ссылку подписки и добавьте её в приложение.</span></li>
+        <li><i>1</i><span>Установите приложение: <b>Happ</b> или <b>Incy</b>. Incy работает на iPhone, iPad, Android, Windows, macOS, Linux, Android TV и Apple TV.</span></li>
+        <li><i>2</i><span>Нажмите «Открыть» в Happ или Incy — подписка добавится автоматически. Либо скопируйте ссылку и вставьте её вручную.</span></li>
         <li><i>3</i><span>Включите VPN и проверьте подключение. Если не работает — обновите подписку в приложении.</span></li>
       </ol>
 
@@ -591,17 +607,17 @@ a { color: inherit; text-decoration: none; }
         <div class="app-ico" aria-hidden="true">⚡</div>
         <div class="app-info">
           <b>Happ</b>
-          <small>Быстрый старт в одно касание</small>
+          <small>iPhone, iPad, Android, Windows, macOS, Linux, ТВ</small>
         </div>
         <a id="happ-link" class="app-link" href="#">Открыть</a>
       </div>
       <div class="app-row">
-        <div class="app-ico" aria-hidden="true">🚀</div>
+        <div class="app-ico" aria-hidden="true">🛰</div>
         <div class="app-info">
-          <b>v2rayTun / Hiddify / v2rayNG</b>
-          <small>Скопируйте ссылку и вставьте в приложение</small>
+          <b>Incy</b>
+          <small>iPhone, iPad, Android, Windows, macOS, Linux, ТВ</small>
         </div>
-        <button class="app-link" type="button" data-action="copy-current">Копировать</button>
+        <a id="incy-link" class="app-link" href="#">Открыть</a>
       </div>
       <div class="link-box">
         <span id="apps-link-text" class="link-text"></span>
@@ -736,6 +752,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     qrWrap: $("#qr-wrap"),
     qrCaption: $("#qr-caption"),
     happLink: $("#happ-link"),
+    incyLink: $("#incy-link"),
     appsLinkText: $("#apps-link-text"),
     toast: $("#toast"),
   };
@@ -772,7 +789,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       <h4>1. Предмет соглашения</h4>
       <p>Настоящее Пользовательское соглашение регулирует использование сервиса <b>TAMAM VPN</b> (далее — Сервис) через Telegram-бота @tamamvpn_bot и мини-приложение. Сервис предоставляет техническую возможность установить VPN-соединение; Администрация не является оператором связи и не несёт ответственности за содержание передаваемой информации и доступность сторонних сайтов.</p>
       <h4>2. Бесплатный пробный период</h4>
-      <p>Новым пользователям однократно доступен бесплатный пробный период: <b>3 дня</b> и <b>20 ГБ трафика</b> на один Telegram-аккаунт. Пробный период не продлевается автоматически и не требует оплаты.</p>
+      <p>Новым пользователям однократно доступен бесплатный пробный период: <b>3 дня без ограничения трафика</b> на один Telegram-аккаунт. Пробный период не продлевается автоматически и не требует оплаты.</p>
       <h4>3. Тарифы и оплата</h4>
       <p>Платные тарифы предоставляют безлимитный доступ к VPN: 1 месяц — 150 ⭐, 3 месяца — 400 ⭐, 6 месяцев — 700 ⭐. Актуальные цены и сроки отображаются в мини-приложении перед оплатой. Оплата производится через Telegram Stars; подписка активируется автоматически после подтверждения платежа. При продлении активной подписки срок добавляется к текущей дате окончания.</p>
       <p>Цифровая услуга считается оказанной в момент активации подписки. Возврат средств после активации не производится, за исключением случаев, предусмотренных применимым законодательством и правилами Telegram.</p>
@@ -984,9 +1001,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   function clientCard(c, idx) {
     const info = c.info || {};
-    const upload = Number(info.uploadByte) || 0;
-    const download = Number(info.downloadByte) || 0;
-    const used = upload + download;
+    const used = (Number(info.uploadByte) || 0) + (Number(info.downloadByte) || 0);
     const total = Number(info.totalByte) || 0;
     const enabled = c.enable !== false && info.enabled !== false;
     const online = !!info.isOnline;
@@ -1044,13 +1059,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         (state.clients.length > 1 ? '<h3>Клиент: <b>' + esc(email) + '</b></h3>' : "") +
         '<div class="hero">' +
           '<div class="hero-top">' +
-            '<div>' +
+            '<div class="hero-headline">' +
               '<div class="hero-label">' + esc(email) + (isTrial ? '<span class="tag">Пробный период</span>' : "") + '</div>' +
               '<div class="hero-name">' + title + '</div>' +
-              '<div class="hero-loc">🇩🇪 Германия · DE-Reality' + (online ? ' · <span style="color:var(--ok);font-weight:650">в сети</span>' : "") + '</div>' +
             '</div>' +
             '<span class="pill ' + pillClass + '">' + statusText + '</span>' +
           '</div>' +
+          '<div class="hero-loc">🇩🇪 Германия · DE-Reality' + (online ? '<span class="loc-online">· в сети</span>' : "") + '</div>' +
           '<div class="stat-grid">' +
             '<div class="stat wide">' +
               '<div class="k">Трафик</div>' +
@@ -1060,8 +1075,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                   '<div class="progress-meta"><span>Осталось: ' + formatBytes(remain) + '</span><span>' + pct.toFixed(0) + '%</span></div>'
                 : "") +
             '</div>' +
-            '<div class="stat"><div class="k">Загружено</div><div class="v">' + formatBytes(upload) + '</div></div>' +
-            '<div class="stat"><div class="k">Скачано</div><div class="v">' + formatBytes(download) + '</div></div>' +
             '<div class="stat wide"><div class="k">Срок действия</div><div class="v">' + esc(exp.text) + '</div></div>' +
           '</div>' +
           '<div class="actions">' +
@@ -1128,10 +1141,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           '<div class="card trial-card">' +
             '<span class="trial-badge">🎁 Бесплатный доступ</span>' +
             '<h2>Попробуйте ' + esc(trial.days) + ' дня бесплатно</h2>' +
-            '<p>Полный доступ к VPN без оплаты и автопродления. Активируется в один клик.</p>' +
+            '<p>Полный безлимитный доступ к VPN без оплаты и автопродления. Активируется в один клик.</p>' +
             '<ul class="trial-perks">' +
               '<li>⏱ ' + esc(trial.days) + ' дня</li>' +
-              '<li>📶 ' + esc(trial.gb) + ' ГБ трафика</li>' +
+              '<li>♾ Безлимитный трафик</li>' +
               '<li>🇩🇪 Германия</li>' +
             '</ul>' +
             '<div class="actions">' +
@@ -1372,6 +1385,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (!c) return;
     els.appsLinkText.textContent = c.subUrl || "";
     els.happLink.href = "happ://add/" + (c.subUrl || "");
+    if (els.incyLink) els.incyLink.href = "incy://import/" + (c.subUrl || "");
     haptic("light");
     openSheet(els.sheetApps);
   }
